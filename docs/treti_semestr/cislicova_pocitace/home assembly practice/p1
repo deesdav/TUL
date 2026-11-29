@@ -1,0 +1,53 @@
+;cislo 1
+mov A, #50h
+mov 2h, A
+mov A, #8Eh
+mov 1h, A
+mov A, #4Bh
+mov 0h, A
+;cislo 2
+mov A, #0C0h
+mov 6h, A
+mov A, #94h
+mov 5h, A
+mov A, #17h
+mov 4h, A
+;soucet
+mov A, 2h
+add A, 6h
+mov 0Ah, A
+
+mov A, 1h
+addc A, 5h
+mov 9h, A
+
+mov A, 0h
+addc A, 4h
+mov 8h, A
+;;;
+;cislo 1
+mov A, #0A0h
+mov 12h, A
+mov A, #30h
+mov 11h, A
+mov A, #52h
+mov 10h, A
+;cislo 2
+mov A, #40h
+mov 16h, A
+mov A, #75h
+mov 15h, A
+mov A, #18h
+mov 14h, A
+;odecet
+mov A, 12h
+subb A, 16h
+mov 1Ah, A
+
+mov A, 11h
+subb A, 15h
+mov 19h, A
+
+mov A, 10h
+subb A, 14h
+mov 18h, A
