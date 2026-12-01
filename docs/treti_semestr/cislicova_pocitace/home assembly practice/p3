@@ -1,0 +1,35 @@
+;cislo 1
+mov A, #90h
+mov 2h, A
+mov A, #20h
+mov 1h, A
+mov A, #64h
+mov 0h, A
+
+;cislo 2
+mov A, #30h
+mov 6h, A
+mov A, #50h
+mov 5h, A
+mov A, #21h
+mov 4h, A
+
+;odecet
+mov A, 2h
+subb A, 6h
+mov 0Ah, A
+
+mov A, 1h
+subb A, 5h
+mov 9h, A
+
+mov A, 0h
+subb A, 4h
+mov 8h, A
+
+mov A, 0Ah
+anl A, #00001111b
+orl A, #00100000b
+xrl A, #00000011b
+mov 15h, A
+out 1, A

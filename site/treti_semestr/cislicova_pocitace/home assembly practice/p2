@@ -1,0 +1,30 @@
+mov A, #0F0h
+mov 2h, A
+mov A, #90h
+mov 1h, A
+mov A, #2Ah
+mov 0h, A
+
+mov A, #30h
+mov 6h, A
+mov A, #80h
+mov 5h, A
+mov A, #15h
+mov 4h, A
+
+mov A, 2h
+add A, 6h
+mov 0Ah, A
+
+mov A, 1h
+addc A, 5h
+mov 9h, A
+
+mov A, 0h
+addc A, 4h
+mov 8h, A
+
+mov A, 9h
+anl A, #00001111b
+orl A, #10000000b
+out 1, A
