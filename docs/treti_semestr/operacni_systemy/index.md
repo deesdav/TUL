@@ -1,3 +1,5 @@
+# Operační systémy
+
 ## Synchro
 
 ### main1_1.c
