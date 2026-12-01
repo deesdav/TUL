@@ -1,0 +1,14 @@
+Kazdy soubor mainX_Y.c odpovida uloze TASKX.Y z README.
+Zkopiruj ho do synchro/src/main.c a spust:
+
+  west build -p always -b qemu_cortex_m0 -t run synchro
+
+main6_2.c            : pridej  -- -DCONFIG_ASSERT=y
+main_putting_together: -b qemu_cortex_m3
+main2_1.c (volitelne): -- -DCONFIG_OUTPUT_DISASSEMBLY=y
+QEMU ukoncis: Ctrl+A, pak X.
+
+Prepinace uvnitr souboru:
+  main2_2.c  LOCK_TIMEOUT   K_NO_WAIT / K_FOREVER
+  main5_1.c  LOCK_ORDERING  0 = deadlock, 1 = oprava
+  main5_2.c  FORK_ORDERING  0 = deadlock, 1 = oprava
