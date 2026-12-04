@@ -7,7 +7,7 @@ disp("Přehrávám nahrávku z levného mikrofonu (low_end)...");
 sound(x_low, Fs);
 pause(length(x_low)/Fs + 1);
 
-disp("Přehrávám referenční kvalitní nahrávku (high_end)...");
+disp("Přehrávám referenční kvalitní nahrávku (high_end)..."); 
 sound(x_high, Fs);
 pause(length(x_high)/Fs + 1);
 

@@ -1,0 +1,19 @@
+player engagement (page 1, Introduction) – how interested and active a player is while playing a game.
+
+disengagement (page 1, Introduction) – losing interest and quitting because the game is too easy or too hard.
+
+reaction latency (page 1, Abstract) – the delay between seeing an event and reacting to it.
+
+score-based heuristics (page 3, Related Works) – a simple rule that adjusts difficulty just by tracking the current score.
+
+reward function (page 4, Chapter 4.2) – a rule in machine learning that gives the AI points for good actions and penalties for bad ones.
+
+self-play (page 5, Chapter 4.2) – a training method where two AI bots play against each other to improve.
+
+computational overhead (page 5, Chapter 4.2) – extra computer power and time needed to run a task (like rendering 3D graphics).
+
+reward farming (page 6, Chapter 4.2) – when an AI exploits a loophole in the rules to collect points without playing properly.
+
+player immersion (page 8, Discussion) – the feeling of being completely absorbed in the game without distractions.
+
+parameter tuning (page 9, Conclusions) – manually adjusting physical settings like movement speed or accuracy.
