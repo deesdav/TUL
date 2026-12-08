@@ -9,6 +9,7 @@ fir_speech = filter(fir_data.Num, 1, noisy_speech);
 iir_speech = filter(iir_data.Num, iir_data.Den, noisy_speech);
 
 f = 0 : 10 : Fs/2;
+
 H_fir = freqz(fir_data.Num, 1, f, Fs);
 H_iir = freqz(iir_data.Num, iir_data.Den, f, Fs);
 

@@ -1,0 +1,71 @@
+;AB01H - E20h
+;mov A, #01h
+;subb A, #20h
+;mov 1h, A
+
+;add A, #0
+;mov A, #0ABh
+;subb A, 0Eh
+;mov 0h, A
+
+;mov A, #0
+;loop:
+;	inc A
+;	jmp loop
+
+;mov A, #5
+;loop:
+;	dec A
+;	jnz loop
+		
+;end:
+;	mov A, #1
+;	out 2, A
+	
+	
+;vetsi nez 5 - rosvitite ledku 15 a pokud mensi nez 5 - rosvitite ledku 0
+;mov A, #10 
+;subb A, #5
+
+;vysledek rozdilu je 0
+;jz nevetsi
+;vysledek rozdilu je zaporny
+;jc nevetsi
+;vysledek je kladny nenulovy
+;jmp vetsi
+
+
+;nevetsi:
+;	mov A, #1
+;	out 1, A
+;	jmp konec
+
+;vetsi:
+;	mov A, #128
+;	out 2, A
+
+;konec:
+	
+mov A, #0
+mov dpl, A
+mov A, #0
+mov dph, A
+
+mov A, #0FFh
+loop:
+	mov @DPTR, A
+	inc DPTR
+	jmp loop
+
+
+
+
+
+
+
+
+
+
+
+
+
