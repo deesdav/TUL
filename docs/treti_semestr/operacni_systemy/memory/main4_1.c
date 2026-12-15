@@ -1,27 +1,27 @@
+/* TASK4.1: uživatelské vlákno píše do paměti jádra (qemu_cortex_r5, potřebuje prj4_1.conf) */
 #include <stdio.h>
 #include <zephyr/kernel.h>
 
+int secret = 42;
+
 #define STACK_SIZE 1024
-#define PRIORITY 5
+K_THREAD_STACK_DEFINE(stack, STACK_SIZE);
+struct k_thread thread;
 
-int secret_number = 42;
-
-K_THREAD_STACK_DEFINE(user_stack, STACK_SIZE);
-struct k_thread user_thr;
-
-void user_func(void *p1, void *p2, void *p3)
+void user_thread(void *p1, void *p2, void *p3)
 {
-	printf("User thread: trying to change the secret\n");
-	secret_number = 0;
-	printf("User thread: finished\n");
+	printf("User thread: trying to overwrite the secret\n");
+	secret = 0;       /* MPU zastaví zápis -> DATA ABORT, Permission Fault */
+	printf("User thread: done\n");
 }
 
 int main(void)
 {
-	secret_number = 43;
-	printf("Kernel thread: secret is %d\n", secret_number);
-	k_thread_create(&user_thr, user_stack, STACK_SIZE, user_func, NULL, NULL, NULL, PRIORITY, K_USER, K_NO_WAIT);
-	k_thread_join(&user_thr, K_FOREVER);
-	printf("Kernel thread: secret is still %d\n", secret_number);
+	secret = 43;
+	printf("Kernel thread: secret is %d\n", secret);
+	k_thread_create(&thread, stack, STACK_SIZE, user_thread, NULL, NULL, NULL,
+			5, K_USER, K_NO_WAIT);
+	k_thread_join(&thread, K_FOREVER);
+	printf("Kernel thread: secret is still %d\n", secret);
 	return 0;
 }

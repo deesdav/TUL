@@ -1,3 +1,4 @@
+/* TASK2.2: únik paměti (memory leak) - k_free() chybí (potřebuje prj2_2.conf) */
 #include <stdio.h>
 #include <zephyr/kernel.h>
 
@@ -6,14 +7,15 @@
 
 int main(void)
 {
-	char *ptr;
+	for (int i = 1; i <= ROUNDS; i++) {
+		char *block = k_malloc(BLOCK_SIZE);
 
-	for (int round = 1; round <= ROUNDS; round++) {
-		ptr = k_malloc(BLOCK_SIZE);
-		if (ptr != NULL) {
-			printf("round %d: %d bytes at %p\n", round, BLOCK_SIZE, (void *)ptr);
+		/* k_malloc() vrací NULL, když paměť došla - vždy to kontroluj */
+		if (block == NULL) {
+			printf("round %d: allocation failed\n", i);
 		} else {
-			printf("round %d: allocation failed\n", round);
+			printf("round %d: %d bytes at %p\n", i, BLOCK_SIZE, (void *)block);
+			/* žádné k_free() -> paměť se nikdy nevrátí */
 		}
 	}
 	return 0;

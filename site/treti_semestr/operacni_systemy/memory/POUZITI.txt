@@ -1,0 +1,27 @@
+MEMORY LAB - jak spustit
+========================
+1) Zkopiruj vybrany mainX_Y.c do memory/src/main.c
+2) Pokud ma uloha konfiguracni soubor, zkopiruj jeho obsah do memory/prj.conf
+   (prj.conf pred kazdou ulohou uprav: nechci tam zbytky z jine ulohy)
+3) Spust: west build -p always -b <deska> -t run memory
+   (vzdy s -p always, kdyz menis desku nebo konfiguraci)
+Ukonceni QEMU: Ctrl+A, pak X.
+
+Uloha  Soubor      Deska            prj.conf
+-----  ----------  ---------------  --------------------------------------
+1.1    main1_1.c   qemu_cortex_m0   (nic)
+1.2    main1_2.c   qemu_cortex_r5   (nic)  - srovnej s vystupem z 1.1
+2.1    main2_1.c   qemu_cortex_m0   prj2_1.conf (CONFIG_HEAP_MEM_POOL_SIZE=4096)
+2.2    main2_2.c   qemu_cortex_m0   prj2_2.conf
+2.3    main2_3.c   qemu_cortex_m0   prj2_3.conf
+3.1    main3_1.c   qemu_cortex_m0   prj3_1.conf (INIT_STACKS, THREAD_STACK_INFO)
+                   a pak r5 pro porovnani
+3.2    main3_2.c   qemu_cortex_m0   (nic) - zkus BUFFER_SIZE 800, 850, 2000
+4.1    main4_1.c   qemu_cortex_r5   prj4_1.conf (CONFIG_USERSPACE=y)
+4.2    main4_2.c   qemu_cortex_r5   prj4_2.conf; ADD_LIBC_PARTITION 0 -> 1
+5.1    main5_1.c   qemu_cortex_m0   bez CONFIG_USERSPACE !
+5.2    main5_2.c   qemu_cortex_m0   bez CONFIG_USERSPACE !
+5.3    main5_3.c   qemu_cortex_m0   bez CONFIG_USERSPACE !
+
+Povinne: 1.1, 2.1, 2.2, 3.2, 4.1, 5.1
+Rozsirujici: 1.2, 2.3, 3.1, 4.2, 5.2, 5.3

@@ -1,3 +1,4 @@
+/* TASK5.1: jeden výrobce, jeden spotřebitel, jeden blok slabu (qemu_cortex_m0, bez USERSPACE) */
 #include <stdio.h>
 #include <zephyr/kernel.h>
 
@@ -6,31 +7,32 @@
 #define STACK_SIZE 1024
 #define PRIORITY 5
 
-K_MEM_SLAB_DEFINE(my_slab, BLOCK_SIZE, BLOCKS, 4);
-K_MSGQ_DEFINE(my_queue, sizeof(char *), BLOCKS, 4);
+K_MEM_SLAB_DEFINE(slab, BLOCK_SIZE, BLOCKS, 4);        /* 1 blok po 32 B */
+K_MSGQ_DEFINE(queue, sizeof(char *), BLOCKS, 4);       /* fronta ukazatelů na bloky */
 
-void producer_func(void *p1, void *p2, void *p3)
+void producer(void *p1, void *p2, void *p3)
 {
-	char *ptr = NULL;
+	char *block = NULL;
 
-	for (int n = 1; n <= 2; n++) {
-		k_mem_slab_alloc(&my_slab, (void **)&ptr, K_FOREVER);
-		snprintf(ptr, BLOCK_SIZE, "producer, message %d", n);
-		k_msgq_put(&my_queue, &ptr, K_FOREVER);
+	for (int round = 1; round <= 2; round++) {
+		/* čeká, dokud spotřebitel blok neuvolní */
+		k_mem_slab_alloc(&slab, (void **)&block, K_FOREVER);
+		snprintf(block, BLOCK_SIZE, "producer, round %d", round);
+		k_msgq_put(&queue, &block, K_FOREVER);
 		k_sleep(K_MSEC(100));
 	}
 }
 
-K_THREAD_DEFINE(producer_id, STACK_SIZE, producer_func, NULL, NULL, NULL, PRIORITY, 0, 0);
+K_THREAD_DEFINE(producer_tid, STACK_SIZE, producer, NULL, NULL, NULL, PRIORITY, 0, 0);
 
 int main(void)
 {
-	char *ptr;
+	char *block;
 
-	for (int n = 0; n < 2; n++) {
-		k_msgq_get(&my_queue, &ptr, K_FOREVER);
-		printf("consumer got: %s\n", ptr);
-		k_mem_slab_free(&my_slab, ptr);
+	for (int i = 0; i < 2; i++) {
+		k_msgq_get(&queue, &block, K_FOREVER);
+		printf("consumer got: %s\n", block);
+		k_mem_slab_free(&slab, block);
 	}
 	return 0;
 }
