@@ -1,3 +1,4 @@
+/* TASK2.1: alokace a uvolnění paměti z haldy (potřebuje prj2_1.conf) */
 #include <stdio.h>
 #include <zephyr/kernel.h>
 
@@ -6,18 +7,15 @@
 
 int main(void)
 {
-	char *ptr;
-	int round = 1;
+	for (int i = 1; i <= ROUNDS; i++) {
+		char *block = k_malloc(BLOCK_SIZE);
 
-	while (round <= ROUNDS) {
-		ptr = k_malloc(BLOCK_SIZE);
-		if (ptr != NULL) {
-			printf("round %d: %d bytes at %p\n", round, BLOCK_SIZE, (void *)ptr);
-			k_free(ptr);
+		if (block == NULL) {
+			printf("round %d: allocation failed\n", i);
 		} else {
-			printf("round %d: allocation failed\n", round);
+			printf("round %d: %d bytes at %p\n", i, BLOCK_SIZE, (void *)block);
+			k_free(block);      /* blok se vrací -> příští kolo dostane stejnou adresu */
 		}
-		round++;
 	}
 	return 0;
 }
