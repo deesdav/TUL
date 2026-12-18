@@ -53,7 +53,7 @@ end
 
 %        ZDE ZACINA HLAVNI PROGRAM 
 
-clear all; close all; clc;
+clear; close all; clc;
 
 % vygenerujeme vzorky ze dvou trid pro trenovani  
 numSamples = 100;
